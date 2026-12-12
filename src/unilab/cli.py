@@ -28,6 +28,7 @@ SUPPORTED_SIMS = (
     "drake",
     "isaacsim",
     "isaacgym",
+    "euler",
 )
 SUPPORTED_RENDER_MODES = ("auto", "interactive", "record", "viser", "none")
 OFFPOLICY_ALGOS = {"sac", "flashsac"}
@@ -223,6 +224,12 @@ def _check_runtime_requirements(algo: str, sim: str) -> None:
                 "the platform library path (LD_LIBRARY_PATH on Linux, DYLD_LIBRARY_PATH on "
                 f"macOS); details: {detail}"
             )
+    if sim == "euler" and find_spec("euler_unisim") is None:
+        raise SystemExit(
+            "sim=euler requires the euler extra (euler-unisim). Install it with "
+            "`pip install unisim-core[euler]` (or install `euler-unisim` in the active "
+            "environment)."
+        )
 
 
 def _override_value(overrides: Sequence[str], key: str) -> str | None:

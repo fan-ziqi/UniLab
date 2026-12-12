@@ -1,0 +1,9 @@
+# @package _global_
+# Euler owner for G1 WBT with PPO; the full task contract lives in base.yaml.
+defaults:
+  - /task/g1_motion_tracking/base
+  - _self_
+
+training:
+  task_name: G1MotionTracking
+  sim_backend: euler

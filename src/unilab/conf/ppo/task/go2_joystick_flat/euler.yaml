@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - /task/go2_joystick_flat/base
+  - _self_
+
+training:
+  task_name: Go2JoystickFlat
+  sim_backend: euler
+algo:
+  max_iterations: 151
+play_profile:
+  enabled: true
+  env:
+    render_spacing: 2.0

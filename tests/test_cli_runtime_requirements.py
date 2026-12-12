@@ -88,6 +88,15 @@ def test_check_runtime_requirements_rejects_unusable_drake_batch(
         cli._check_runtime_requirements("ppo", "drake")
 
 
+def test_check_runtime_requirements_requires_euler_extra(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(cli, "find_spec", lambda name: None if name == "euler_unisim" else object())
+
+    with pytest.raises(SystemExit, match="sim=euler requires the euler extra"):
+        cli._check_runtime_requirements("ppo", "euler")
+
+
 def test_cli_backend_choices_are_tensor_manager_scope() -> None:
     assert cli.SUPPORTED_SIMS == (
         "mujoco",
@@ -100,4 +109,5 @@ def test_cli_backend_choices_are_tensor_manager_scope() -> None:
         "drake",
         "isaacsim",
         "isaacgym",
+        "euler",
     )

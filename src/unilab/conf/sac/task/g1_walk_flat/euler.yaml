@@ -1,0 +1,13 @@
+# @package _global_
+# SAC Euler owner: inherits the shared 29-DoF off-policy Manager-Based
+# contract (training budget, tensor reset owner, fused selected-reset terms)
+# from base.yaml and only carries backend identity. Euler is HOST_BRIDGE:
+# CPU/optional-GPU physics remains authoritative while Manager
+# read/reset/control cross one packed device boundary per phase.
+defaults:
+  - /task/g1_walk_flat/base
+  - _self_
+
+training:
+  task_name: G1WalkFlat
+  sim_backend: euler

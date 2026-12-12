@@ -1,0 +1,26 @@
+# @package _global_
+# Euler owner: inherits the shared 29-DoF flat Manager-Based contract and the
+# on-policy training budget from base.yaml and only carries backend/algo
+# identity.
+defaults:
+  - /task/g1_walk_flat/base
+  - _self_
+
+training:
+  task_name: G1WalkFlat
+  sim_backend: euler
+algo:
+  obs_groups:
+    actor:
+      - actor
+env:
+  reset_owners:
+    walk:
+      _target_: unilab.tasks.locomotion.g1.manager_terms.G1WalkResetOwnerCfg
+      func: unilab.tasks.locomotion.g1.manager_terms.G1WalkResetOwner
+      command_name: twist
+  events:
+    reset_scene_to_default:
+      func: unilab.envs.mdp.skip_scene_reset
+    reset_root_state_uniform:
+      func: unilab.envs.mdp.reset_root_state_uniform_fused

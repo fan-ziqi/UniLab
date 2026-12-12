@@ -13,6 +13,7 @@ registry.register_env("G1WalkFlat", make_g1_walk_env, sim_backend="newton")
 registry.register_env("G1WalkFlat", make_g1_walk_env, sim_backend="motrix")
 registry.register_env("G1WalkFlat", make_g1_walk_env, sim_backend="isaacsim")
 registry.register_env("G1WalkFlat", make_g1_walk_env, sim_backend="isaacgym")
+registry.register_env("G1WalkFlat", make_g1_walk_env, sim_backend="euler")
 
 __all__ = [
     "G1WalkManagerBasedEnv",

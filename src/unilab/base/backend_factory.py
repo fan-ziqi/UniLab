@@ -31,7 +31,7 @@ _CUDA_BACKEND_INT_DEVICE_FIELDS = {
     "isaacgym": "isaacgym_device_id",
     "isaacsim": "isaacsim_device_id",
 }
-SELECTIVE_TRACKED_BODY_BACKENDS = frozenset({"mujoco", "mjwarp"})
+SELECTIVE_TRACKED_BODY_BACKENDS = frozenset({"mujoco", "mjwarp", "euler"})
 _EXTERNAL_WORKER_DEVICE_FIELDS = {
     "isaacgym": "isaacgym_device_id",
     "isaacsim": "isaacsim_device_id",
@@ -259,6 +259,10 @@ def env_backend_kwargs(cfg: "EnvCfg") -> dict[str, Any]:
         "isaacsim_render_width": cfg.isaacsim_render_width,
         "isaacsim_render_height": cfg.isaacsim_render_height,
         "superdex_execution_mode": cfg.superdex_execution_mode,
+        "euler_native_library_path": cfg.euler_native_library_path,
+        "euler_mjcf_resource_root": cfg.euler_mjcf_resource_root,
+        "euler_num_workers": cfg.euler_num_workers,
+        "euler_use_gpu": cfg.euler_use_gpu,
     }
     if cfg.isaacsim_tensor_cuda_ipc:
         result["isaacsim_tensor_cuda_ipc"] = True
@@ -333,6 +337,11 @@ def create_backend(
         kwargs.pop("superdex_execution_mode", None)
         kwargs.pop("superdex_effort_limits", None)
         kwargs.pop("superdex_allow_contact_approximation", None)
+    if backend_type != "euler":
+        kwargs.pop("euler_native_library_path", None)
+        kwargs.pop("euler_mjcf_resource_root", None)
+        kwargs.pop("euler_num_workers", None)
+        kwargs.pop("euler_use_gpu", None)
     paths = [scene.model_file, scene.visual_model_file, *scene.fragment_files]
     paths.extend(
         entity.source.model_file for entity in scene.entity_assets if entity.source is not None

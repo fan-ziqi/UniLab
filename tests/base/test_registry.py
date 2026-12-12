@@ -269,6 +269,7 @@ def test_default_backend_order_is_tensor_manager_scope():
         "motrix",
         "mtxwarp",
         "superdex",
+        "euler",
     )
 
 

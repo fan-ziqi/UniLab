@@ -125,6 +125,11 @@ class EnvCfg:
     # Mapped IsaacSim scenes may need a grid wider than the worker default when
     # an owner uses a large task-local support surface. ``None`` keeps 2 m.
     isaacsim_env_spacing: Optional[float] = None
+    # Euler native physics adapter options (all optional; defaults auto-resolve).
+    euler_native_library_path: Optional[str] = None
+    euler_mjcf_resource_root: Optional[str] = None
+    euler_num_workers: Optional[int] = None
+    euler_use_gpu: bool = False
 
     @property
     def max_episode_steps(self) -> Optional[int]:
@@ -341,6 +346,23 @@ class EnvCfg:
                 raise ValueError(
                     f"isaacsim_env_spacing must be a finite positive number, got {spacing!r}"
                 )
+        for name, value in (
+            ("euler_native_library_path", self.euler_native_library_path),
+            ("euler_mjcf_resource_root", self.euler_mjcf_resource_root),
+        ):
+            if value is not None and (not isinstance(value, str) or not value.strip()):
+                raise ValueError(f"{name} must be a non-empty string or None, got {value!r}")
+        if self.euler_num_workers is not None and (
+            isinstance(self.euler_num_workers, bool)
+            or not isinstance(self.euler_num_workers, int)
+            or self.euler_num_workers < 0
+        ):
+            raise ValueError(
+                "euler_num_workers must be a non-negative integer or None, "
+                f"got {self.euler_num_workers!r}"
+            )
+        if not isinstance(self.euler_use_gpu, bool):
+            raise ValueError(f"euler_use_gpu must be bool, got {self.euler_use_gpu!r}")
         if self.cpu_ids is not None:
             ids = list(self.cpu_ids)
             if not ids:

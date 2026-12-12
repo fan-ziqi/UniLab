@@ -52,6 +52,7 @@ _SUPPORTED_SIM_BACKENDS = (
     "drake",
     "isaacsim",
     "isaacgym",
+    "euler",
 )
 # Drake and external-worker Isaac backends are explicit owner selections; never
 # use them as implicit fallback backends.

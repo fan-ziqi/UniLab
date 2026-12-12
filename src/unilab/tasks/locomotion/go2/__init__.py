@@ -8,5 +8,6 @@ registry.register_env("Go2JoystickFlat", make_manager_based_rl_env, sim_backend=
 registry.register_env("Go2JoystickFlat", make_manager_based_rl_env, sim_backend="motrix")
 registry.register_env("Go2JoystickFlat", make_manager_based_rl_env, sim_backend="superdex")
 registry.register_env("Go2JoystickFlat", make_manager_based_rl_env, sim_backend="drake")
+registry.register_env("Go2JoystickFlat", make_manager_based_rl_env, sim_backend="euler")
 
 __all__: list[str] = []

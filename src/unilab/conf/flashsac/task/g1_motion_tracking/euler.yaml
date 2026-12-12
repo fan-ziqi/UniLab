@@ -1,0 +1,11 @@
+# @package _global_
+# FlashSAC Euler owner for G1 WBT. Training budget and canonical DR live in
+# base.yaml (aligned with the SAC owner); this leaf only declares backend
+# identity.
+defaults:
+  - /task/g1_motion_tracking/base
+  - _self_
+
+training:
+  task_name: G1MotionTracking
+  sim_backend: euler
