@@ -89,6 +89,9 @@ uv run --extra newton eval --algo sac --task g1_walk_flat --sim newton --load-ru
 #   isaacgym
 bash scripts/tools/setup_isaacgym_env.sh
 uv run eval --algo sac --task g1_walk_flat --sim isaacgym --load-run -1
+#   euler（需要可选 euler-unisim + libeuler）
+uv run train --algo sac --task g1_walk_flat --sim euler
+uv run eval --algo sac --task g1_walk_flat --sim euler --load-run -1
 
 
 # 使用 mjwarp 训练并用 genesis 物理 回放 g1动作跟踪 任务

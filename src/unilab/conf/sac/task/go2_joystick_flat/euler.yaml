@@ -1,0 +1,10 @@
+# @package _global_
+# SAC Euler owner for Go2 flat locomotion. Inherits the canonical Go2
+# Manager-Based task contract from base.yaml and only declares backend identity.
+defaults:
+  - /task/go2_joystick_flat/base
+  - _self_
+
+training:
+  task_name: Go2JoystickFlat
+  sim_backend: euler

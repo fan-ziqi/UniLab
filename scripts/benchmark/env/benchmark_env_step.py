@@ -92,7 +92,7 @@ def _uninstall_mjwarp_patch() -> None:
 
 MJWARP_AVAILABLE = _install_mjwarp_patch()
 
-BACKENDS = ["mujoco", "mjwarp"]
+BACKENDS = ["mujoco", "mjwarp", "euler"]
 
 
 @dataclass(frozen=True)
@@ -224,21 +224,21 @@ TASK_CONFIGS: dict[str, TaskConfig] = {
         env_name="Go2JoystickFlat",
         cfg_factory=_go2_cfg,
         env_cls_factory=_manager_env_cls,
-        backends=("mujoco",),
+        backends=("mujoco", "euler"),
     ),
     "g1": TaskConfig(
         task_id="g1_walk_flat",
         env_name="G1WalkFlat",
         cfg_factory=_g1_flat_cfg,
         env_cls_factory=_g1_walk_env_cls,
-        backends=("mujoco", "mjwarp"),
+        backends=("mujoco", "mjwarp", "euler"),
     ),
     "g1_mt": TaskConfig(
         task_id="g1_motion_tracking",
         env_name="G1MotionTracking",
         cfg_factory=_g1_motion_tracking_cfg,
         env_cls_factory=_manager_env_cls,
-        backends=("mujoco",),
+        backends=("mujoco", "euler"),
     ),
 }
 
@@ -256,11 +256,13 @@ BACKEND_STYLES = {
     "mujoco": {"marker": "o", "linestyle": "-", "hatch": "//"},
     "mjwarp": {"marker": "^", "linestyle": ":", "hatch": ".."},
     "genesis": {"marker": "D", "linestyle": "-.", "hatch": "oo"},
+    "euler": {"marker": "s", "linestyle": "--", "hatch": "xx"},
 }
 BACKEND_TICK_LABELS = {
     "mujoco": "mj",
     "mjwarp": "wp",
     "genesis": "gs",
+    "euler": "eu",
 }
 BREAKDOWN_SEGMENTS = [
     ("apply_action_ms", "apply_action", "#4C78A8"),
@@ -1234,6 +1236,16 @@ def _run_matrix(
         backends.append("genesis")
     else:
         print("Note: genesis-world not available; skipping genesis column\n")
+    try:
+        import euler_unisim  # noqa: F401
+    except ImportError:
+        euler_available = False
+    else:
+        euler_available = True
+    if euler_available:
+        backends.append("euler")
+    else:
+        print("Note: euler_unisim not available; skipping euler column\n")
 
     results: list[dict] = []
     failures: list[dict[str, str]] = []

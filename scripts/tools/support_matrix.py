@@ -33,6 +33,7 @@ _SUPPORTED_UNILAB_BACKENDS = {
     "drake",
     "isaacgym",
     "isaacsim",
+    "euler",
 }
 BACKENDS: tuple[str, ...] = tuple(
     unilab_backend_name(backend)
@@ -416,6 +417,7 @@ def _backend_label(backend: str) -> str:
         "newton": "Newton",
         "superdex": "SuperDex",
         "drake": "Drake",
+        "euler": "Euler",
     }[backend]
 
 

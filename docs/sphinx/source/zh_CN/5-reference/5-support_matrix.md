@@ -81,24 +81,26 @@ uv run scripts/generate_support_matrix.py --write
 | `genesis` | Device-resident / in-process / direct | CUDA | Required for the entire tensor lifecycle | Supported: Linux CUDA only | Unsupported UniSim tensor profile; Genesis engine natively supports Metal, with no CPU or substitute-backend fallback | Supported: Linux ROCm with HIP Torch and exact gs.amdgpu (cuda); no CPU or substitute-backend fallback | In-process; no external Python worker | 支持 | 不支持 | 不支持 | 不支持 |
 | `isaacgym` | Device-resident / external worker / cuda ipc | CUDA | Required for the entire tensor lifecycle | Supported: Linux CUDA only | Unsupported; no CPU, MPS, or ROCm fallback | Unsupported; no CPU, MPS, or ROCm fallback | Dedicated external Python 3.8 worker; host Python paths are not inherited | 支持 | 不支持 | 不支持 | 不支持 |
 | `isaacsim` | Device-resident / external worker / cuda ipc | CUDA | Required for the entire tensor lifecycle | Supported: Linux CUDA only | Unsupported; no CPU, MPS, or ROCm fallback | Unsupported; no CPU, MPS, or ROCm fallback | Dedicated external Python 3.11 worker; host Python paths are not inherited | 支持 | 不支持 | 不支持 | 不支持 |
+| `euler` | Host bridge / in-process / host bridge | CPU / CUDA | Required only when the learner requests CUDA state/control buffers | Supported: CPU-authoritative physics with optional CUDA Torch buffers | CPU-authoritative host bridge only; no CUDA physics claim | CPU-authoritative host bridge with explicit ROCm Torch buffers (`cuda`) | In-process; no external Python worker | 支持 | 支持 | 不支持 | 支持 |
 
 配对契约（issue #2483，ADR-0019）：在非 ROCm 的 Torch 构建上，CUDA learner 下 `training.collector_tensor_device=cpu` 会 fail closed——上表 HOST_BRIDGE 的 `CPU` Torch 设备能力不等于 CUDA learner 可用该配对。CPU 载体对 CPU / torch.mps learner 与 ROCm/HIP 构建仍然合法；归因基线通过 `UNILAB_ALLOW_CUDA_LEARNER_CPU_CARRIER=1` 显式 opt-in。
 
 ### Entrypoint x Task Owner
 
-| Entrypoint | Task owner | MuJoCo | Motrix | Motrix Warp | Drake | mjwarp | Newton | SuperDex | Genesis | IsaacGym | IsaacSim |
-|------------|------------|---|---|---|---|---|---|---|---|---|---|
-| PPO (torch) | `go2_joystick_flat` (Go2 joystick) | Tested | Tested | - | Configured | - | - | Configured | - | - | - |
-| PPO (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Tested | - | - | Tested | Registered | - | Configured | Registered | Registered |
-| PPO (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Registered | - | Registered | Registered | - | Registered | - | - |
-| APPO (torch) | `go2_joystick_flat` (Go2 joystick) | Tested | Tested | - | Registered | - | - | Registered | - | - | - |
-| APPO (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Registered | - | - | Registered | Registered | - | Registered | Registered | Registered |
-| APPO (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Registered | - | Registered | Registered | - | Registered | - | - |
-| SAC (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Tested | - | - | Tested | Tested | - | Tested | Tested | Tested |
-| SAC (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Registered | - | Configured | Registered | - | Configured | - | - |
-| FlashSAC (torch) | `go2_joystick_flat` (Go2 joystick) | Tested | Registered | - | Registered | - | - | Registered | - | - | - |
-| FlashSAC (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Tested | - | - | Configured | Registered | - | Registered | Registered | Registered |
-| FlashSAC (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Tested | - | Configured | Configured | - | Configured | - | - |
+| Entrypoint | Task owner | MuJoCo | Motrix | Motrix Warp | Drake | mjwarp | Newton | SuperDex | Genesis | IsaacGym | IsaacSim | Euler |
+|------------|------------|---|---|---|---|---|---|---|---|---|---|---|
+| PPO (torch) | `go2_joystick_flat` (Go2 joystick) | Tested | Tested | - | Configured | - | - | Configured | - | - | - | Tested |
+| PPO (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Tested | - | - | Tested | Registered | - | Configured | Registered | Registered | Tested |
+| PPO (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Registered | - | Registered | Registered | - | Registered | - | - | Tested |
+| APPO (torch) | `go2_joystick_flat` (Go2 joystick) | Tested | Tested | - | Registered | - | - | Registered | - | - | - | Tested |
+| APPO (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Registered | - | - | Registered | Registered | - | Registered | Registered | Registered | Tested |
+| APPO (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Registered | - | Registered | Registered | - | Registered | - | - | Tested |
+| SAC (torch) | `go2_joystick_flat` (Go2 joystick) | Registered | Registered | - | Registered | - | - | Registered | - | - | - | Tested |
+| SAC (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Tested | - | - | Tested | Tested | - | Tested | Tested | Tested | Tested |
+| SAC (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Registered | - | Configured | Registered | - | Configured | - | - | Tested |
+| FlashSAC (torch) | `go2_joystick_flat` (Go2 joystick) | Tested | Registered | - | Registered | - | - | Registered | - | - | - | Tested |
+| FlashSAC (torch) | `g1_walk_flat` (G1 walk flat) | Tested | Tested | - | - | Configured | Registered | - | Registered | Registered | Registered | Tested |
+| FlashSAC (torch) | `g1_motion_tracking` (G1 motion tracking) | Tested | Tested | Tested | - | Configured | Configured | - | Configured | - | - | Tested |
 
 ### Source Index
 

@@ -179,7 +179,7 @@ def test_owner_backend_identity_comes_from_training_sim_backend(
 def test_platform_profiles_keep_host_and_device_boundaries_fail_closed() -> None:
     profiles = get_tensor_platform_profiles()
 
-    for backend in ("mujoco", "motrix", "drake", "superdex"):
+    for backend in ("mujoco", "motrix", "drake", "superdex", "euler"):
         profile = profiles[backend]
         assert profile.execution.value == "host_bridge"
         assert profile.process_topology.value == "in_process"
@@ -351,6 +351,7 @@ def test_generated_support_matrix_exposes_manager_owner_backends() -> None:
         "genesis",
         "isaacgym",
         "isaacsim",
+        "euler",
     )
 
 
